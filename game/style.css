@@ -1,0 +1,106 @@
+/* style.css — the look of Word Avalanche: a stormy sky over a letter well. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background: linear-gradient(180deg, #0f2a43 0%, #123f5e 55%, #0b1c2c 100%);
+  color: #f2f7fa;
+}
+#app { max-width: 1060px; margin: 0 auto; padding: 10px 20px 20px; }
+h1 { margin: 4px 0 2px; font-size: 36px; letter-spacing: 2px; color: #ffd23f; text-shadow: 0 3px 0 #7a4a00; }
+.tagline { margin: 0 0 10px; font-size: 16px; color: #bfe3f5; }
+h2 { margin: 0 0 8px; font-size: 22px; color: #ffd23f; }
+h3 { margin: 14px 0 6px; font-size: 16px; color: #9fd8f0; }
+p { line-height: 1.45; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---- HUD ---- */
+.hud { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.stat { background: #0b2233; border: 2px solid #2a6a8c; border-radius: 10px; padding: 6px 14px; min-width: 104px; }
+.stat .label { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #8fc3dc; }
+.stat .value { font-size: 26px; font-weight: bold; color: #fff; }
+.stat.storm-stat .value { color: #ffd23f; font-size: 30px; }
+.drop { flex: 1 1 160px; align-self: center; }
+.drop .label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #8fc3dc; }
+.drop-bar { height: 12px; background: #0b2233; border: 2px solid #2a6a8c; border-radius: 6px; overflow: hidden; margin-top: 4px; }
+#drop-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #37b6ff, #ffd23f); transition: width 0.1s linear; }
+
+/* ---- Layout: board on the left, side panel on the right ---- */
+.layout { display: flex; gap: 18px; align-items: flex-start; }
+.board-wrap { flex: 0 0 auto; }
+#board {
+  display: grid;
+  grid-template-columns: repeat(7, 62px);
+  grid-template-rows: repeat(8, 50px);
+  gap: 5px;
+  padding: 8px;
+  background: #081826;
+  border: 3px solid #2a6a8c;
+  border-radius: 14px;
+}
+.tile {
+  font-size: 30px; font-weight: bold; color: #0b2233;
+  background: linear-gradient(180deg, #fff8dc, #ffe08a);
+  border: 2px solid #b98a1d; border-radius: 9px;
+  box-shadow: 0 3px 0 #7a4a00;
+}
+.tile:hover { filter: brightness(1.08); }
+.tile.empty { background: #10293d; border-color: #1d4258; box-shadow: none; cursor: default; }
+.tile.storm { background: linear-gradient(180deg, #ffe066, #ff9d00); border-color: #ff6b00; color: #5b1e00; }
+.tile.picked {
+  background: linear-gradient(180deg, #7ee081, #2fae4e);
+  border-color: #0c6b26; color: #063d16;
+  transform: translateY(2px); box-shadow: 0 1px 0 #0c6b26;
+}
+.side { flex: 1 1 280px; min-width: 260px; }
+.word-panel { background: #0b2233; border: 2px solid #2a6a8c; border-radius: 12px; padding: 12px 14px; }
+#word-bar { font-size: 30px; font-weight: bold; letter-spacing: 4px; min-height: 42px; color: #ffd23f; }
+#word-bar.has-word { color: #7ee081; }
+.message { min-height: 44px; margin: 8px 0 0; font-size: 15px; color: #cfe8f5; }
+.message.good { color: #7ee081; font-weight: bold; }
+.message.bad { color: #ff9d9d; }
+.message.storm { color: #ffd23f; font-weight: bold; }
+#scored {
+  margin-top: 8px; padding: 8px 10px; text-align: center;
+  font-size: 20px; font-weight: bold; color: #063d16;
+  background: #7ee081; border-radius: 8px;
+}
+#scored.storm { background: #ffd23f; color: #5b1e00; }
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn {
+  flex: 1; padding: 11px 8px; font-size: 16px; font-weight: bold;
+  color: #0b2233; background: #ffd23f; border: 2px solid #b98a1d; border-radius: 9px;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.ghost { background: #123f5e; color: #cfe8f5; border-color: #2a6a8c; }
+.controls { font-size: 13px; color: #8fc3dc; margin: 10px 0 0; }
+.found { margin-top: 14px; background: #0b2233; border: 2px solid #2a6a8c; border-radius: 12px; padding: 10px 14px; }
+.found ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.found li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #1d4258; font-size: 15px; }
+.found li b { letter-spacing: 2px; }
+.found li span { color: #7ee081; font-weight: bold; }
+#found-empty { color: #8fc3dc; font-size: 14px; }
+
+/* ---- Title + game-over screens ---- */
+.screen { background: #0b2233ee; border: 3px solid #2a6a8c; border-radius: 16px; padding: 16px 22px; margin-top: 6px; }
+.screen .rules { font-size: 16px; }
+.rules li { margin: 6px 0; }
+.twist {
+  margin: 12px 0; padding: 12px 14px; font-size: 17px; font-weight: bold;
+  background: #3a2a00; border: 2px solid #ffd23f; border-radius: 10px; color: #ffd23f;
+}
+.big-btn {
+  display: inline-block; margin-top: 10px; padding: 14px 34px; font-size: 20px; font-weight: bold;
+  color: #0b2233; background: #ffd23f; border: 3px solid #b98a1d; border-radius: 12px;
+}
+.big-btn:hover { filter: brightness(1.1); }
+.big { font-size: 64px; font-weight: bold; color: #ffd23f; margin: 4px 0; }
+.over-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) {
+  .layout { flex-direction: column; }
+  #board { grid-template-columns: repeat(7, 44px); grid-template-rows: repeat(8, 40px); }
+  .tile { font-size: 22px; }
+  h1 { font-size: 32px; }
+}
